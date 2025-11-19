@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.55 0.28 277);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.55 0.28 277);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0 0);
+  --input: oklch(0.15 0 0);
+  --ring: oklch(0.55 0.28 277);
+  --chart-1: oklch(0.55 0.28 277);
+  --chart-2: oklch(0.65 0.25 200);
+  --chart-3: oklch(0.70 0.20 150);
+  --chart-4: oklch(0.75 0.15 100);
+  --chart-5: oklch(0.60 0.22 50);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.15 0 0);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0 0);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0 0);
+}
+
+/* Added vaporwave animation styles */
+/* Adding intense vaporwave cyberpunk animations */
+@keyframes intense-glitch {
+  0% {
+    transform: skewX(-20deg) translateX(-10px) rotateZ(-2deg);
+    opacity: 0.8;
+  }
+  25% {
+    transform: skewX(20deg) translateX(10px) rotateZ(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: skewX(-15deg) translateX(-5px) rotateZ(-1deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: skewX(15deg) translateX(5px) rotateZ(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: skewX(-20deg) translateX(-10px) rotateZ(-2deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.8)) drop-shadow(0 0 10px rgba(138, 43, 226, 0.6));
+    transform: scaleY(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(0, 255, 255, 1)) drop-shadow(0 0 25px rgba(138, 43, 226, 0.9)) drop-shadow(0 0 35px rgba(255, 20, 147, 0.7));
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes chromatic-aberration {
+  0%, 100% {
+    text-shadow: 
+      -2px 0 rgba(255, 0, 255, 0.75),
+      2px 0 rgba(0, 255, 255, 0.75),
+      0 0 20px rgba(255, 20, 147, 0.5);
+  }
+  50% {
+    text-shadow: 
+      -3px 0 rgba(0, 255, 255, 1),
+      3px 0 rgba(255, 0, 255, 1),
+      0 0 30px rgba(138, 43, 226, 0.8);
+  }
+}
+
+@keyframes tilt-3d {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-3deg);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-2deg) rotateY(3deg);
+  }
+}
+
+.vaporwave-container {
+  background: linear-gradient(135deg, #ff1493 0%, #8a2be2 25%, #00ffff 50%, #ff69b4 75%, #8a2be2 100%);
+  background-size: 400% 400%;
+  animation: vaporwave-shift 8s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.vaporwave-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(138, 43, 226, 0.15) 0px,
+      rgba(138, 43, 226, 0.15) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  pointer-events: none;
+  animation: vaporwave-float 3s ease-in-out infinite;
+}
+
+/* Enhanced vaporwave text with intense effects */
+.vaporwave-text {
+  animation: chromatic-aberration 2s ease-in-out infinite, neon-pulse 2.5s ease-in-out infinite, intense-glitch 0.4s ease-in-out infinite;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transform-style: preserve-3d;
+}
+
+.vaporwave-glitch {
+  position: relative;
+}
+
+.vaporwave-glitch::before,
+.vaporwave-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vaporwave-glitch::before {
+  animation: vaporwave-glitch 0.3s infinite;
+  color: #00ffff;
+  z-index: -1;
+}
+
+.vaporwave-glitch::after {
+  animation: vaporwave-glitch 0.3s infinite reverse;
+  color: #ff1493;
+  z-index: -2;
+}
+
+.vaporwave-container img {
+  animation: tilt-3d 4s ease-in-out infinite;
+  filter: saturate(1.8) brightness(1.1) contrast(1.3);
+}
+
+/* Removendo animações antigas e adicionando WMP7 clássico */
+@keyframes wmp7-visualizer {
+  0% {
+    height: 20%;
+  }
+  50% {
+    height: 100%;
+  }
+  100% {
+    height: 20%;
+  }
+}
+
+.wmp7-bar {
+  animation: wmp7-visualizer 1.2s ease-in-out infinite;
+}
+
+/* Adding vertical slider styling for volume control */
+.vertical-slider {
+  writing-mode: bt-lr;
+  -webkit-appearance: slider-vertical;
+  appearance: slider-vertical;
+  width: 8px;
+}
+
+.vertical-slider::-webkit-slider-thumb {
+  -webkit-appearance: slider-thumb;
+  appearance: slider-thumb;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+.vertical-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
